@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catatan Struktur Data</title>
+
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      display:flex;
+      background:#0f172a;
+      color:white;
+    }
+
+    .sidebar{
+      width:260px;
+      height:100vh;
+      background:#111827;
+      position:fixed;
+      padding:20px;
+      overflow:auto;
+      border-right:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .logo i{
+      font-size:50px;
+      color:#38bdf8;
+    }
+
+    .logo h2{
+      color:#38bdf8;
+      margin-top:10px;
+    }
+
+    .profil{
+      background:#1e293b;
+      padding:15px;
+      border-radius:15px;
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .profil h3{
+      font-size:18px;
+      margin-bottom:5px;
+      color:#38bdf8;
+    }
+
+    .profil p{
+      font-size:14px;
+    }
+
+    .sidebar ul{
+      list-style:none;
+    }
+
+    .sidebar ul li{
+      margin:15px 0;
+    }
+
+    .sidebar ul li a{
+      text-decoration:none;
+      color:white;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .sidebar ul li a:hover{
+      background:#38bdf8;
+      transform:translateX(5px);
+    }
+
+    .main{
+      margin-left:260px;
+      width:100%;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:60px;
+    }
+
+    .hero-content{
+      max-width:800px;
+    }
+
+    .hero h1{
+      font-size:60px;
+      margin-bottom:20px;
+      line-height:80px;
+    }
+
+    .hero h1 span{
+      color:#38bdf8;
+    }
+
+    .hero p{
+      line-height:35px;
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#38bdf8;
+      color:white;
+      text-decoration:none;
+      border-radius:12px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 20px rgba(56,189,248,0.5);
+    }
+
+    section{
+      padding:70px 50px;
+    }
+
+    .title{
+      font-size:45px;
+      margin-bottom:40px;
+      color:#38bdf8;
+    }
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(56,189,248,0.4);
+    }
+
+    .card i{
+      font-size:55px;
+      color:#38bdf8;
+      margin-bottom:20px;
+    }
+
+    .card h2{
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:30px;
+      margin-bottom:20px;
+    }
+
+    .materi-box{
+      background:#1e293b;
+      padding:35px;
+      border-radius:20px;
+      margin-bottom:40px;
+      line-height:35px;
+    }
+
+    .materi-box h2{
+      color:#38bdf8;
+      margin-bottom:20px;
+    }
+
+    pre{
+      background:#0f172a;
+      padding:20px;
+      border-radius:15px;
+      overflow:auto;
+      margin-top:20px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    code{
+      color:#38bdf8;
+    }
+
+    ul{
+      margin-left:20px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#111827;
+      margin-top:50px;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#38bdf8;
+      border-radius:10px;
+    }
+
+    @media(max-width:900px){
+
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+      }
+
+      body{
+        display:block;
+      }
+
+      .main{
+        margin-left:0;
+      }
+
+      .hero h1{
+        font-size:40px;
+        line-height:60px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+  <div class="logo">
+    <i class='bx bx-code-alt'></i>
+    <h2>StrukDat</h2>
+  </div>
+
+  <div class="profil">
+    <h3>Adhitya Firmanyah</h3>
+    <p>NIM : 250411100017</p>
+  </div>
+
+  <ul>
+    <li><a href="#home"><i class='bx bx-home'></i> Home</a></li>
+    <li><a href="#stack"><i class='bx bx-layer'></i> Stack</a></li>
+    <li><a href="#queue"><i class='bx bx-transfer'></i> Queue</a></li>
+    <li><a href="#linkedlist"><i class='bx bx-link'></i> Linked List</a></li>
+    <li><a href="#hashing"><i class='bx bx-hash'></i> Hashing</a></li>
+    <li><a href="#tree"><i class='bx bx-git-branch'></i> Tree</a></li>
+  </ul>
+
+</div>
+
+<div class="main">
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Website <span>Struktur Data</span>
+      </h1>
+
+      <p>
+        Website pembelajaran struktur data modern dengan desain seperti website Dhamm Dev.
+        Berisi materi Stack, Queue, Linked List, Hashing, dan Tree lengkap dengan contoh program.
+      </p>
+
+      <a href="#stack" class="btn">
+        Mulai Belajar
+      </a>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <h1 class="title">Daftar Materi</h1>
+
+    <div class="card-container">
+
+      <div class="card">
+        <i class='bx bx-layer'></i>
+        <h2>Stack</h2>
+        <p>
+          Struktur data dengan konsep LIFO.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class='bx bx-transfer'></i>
+        <h2>Queue</h2>
+        <p>
+          Struktur data dengan konsep FIFO.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class='bx bx-link'></i>
+        <h2>Linked List</h2>
+        <p>
+          Struktur data berbasis node dan pointer.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class='bx bx-hash'></i>
+        <h2>Hashing</h2>
+        <p>
+          Teknik pencarian data cepat menggunakan hash table.
+        </p>
+      </div>
+
+      <div class="card">
+        <i class='bx bx-git-branch'></i>
+        <h2>Tree</h2>
+        <p>
+          Struktur data berbentuk pohon atau hierarki.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="stack">
+
+    <h1 class="title">Materi Stack</h1>
+
+    <div class="materi-box">
+
+      <h2>Pengertian Stack</h2>
+
+      <p>
+        Stack adalah struktur data yang menggunakan konsep LIFO (Last In First Out).
+      </p>
+
+      <br>
+
+      <h2>Operasi Stack</h2>
+
+      <ul>
+        <li>Push</li>
+        <li>Pop</li>
+        <li>Peek</li>
+      </ul>
+
+      <pre>
+<code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int stack[5];
+int top = -1;
+
+void push(int data){
+    if(top == 4){
+        cout &lt;&lt; "Stack penuh";
+    }else{
+        top++;
+        stack[top] = data;
+    }
+}
+
+void pop(){
+    if(top == -1){
+        cout &lt;&lt; "Stack kosong";
+    }else{
+        top--;
+    }
+}
+</code>
+      </pre>
+
+    </div>
+
+  </section>
+
+  <section id="queue">
+
+    <h1 class="title">Materi Queue</h1>
+
+    <div class="materi-box">
+
+      <h2>Pengertian Queue</h2>
+
+      <p>
+        Queue adalah struktur data yang menggunakan konsep FIFO (First In First Out).
+      </p>
+
+      <pre>
+<code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int queue[5];
+int front = 0;
+int rear = -1;
+
+void enqueue(int data){
+    rear++;
+    queue[rear] = data;
+}
+
+void dequeue(){
+    front++;
+}
+</code>
+      </pre>
+
+    </div>
+
+  </section>
+
+  <section id="linkedlist">
+
+    <h1 class="title">Materi Linked List</h1>
+
+    <div class="materi-box">
+
+      <h2>Pengertian Linked List</h2>
+
+      <p>
+        Linked List adalah struktur data yang terdiri dari node-node yang saling terhubung.
+      </p>
+
+      <pre>
+<code>
+struct Node{
+    int data;
+    Node *next;
+};
+</code>
+      </pre>
+
+    </div>
+
+  </section>
+
+  <section id="hashing">
+
+    <h1 class="title">Materi Hashing</h1>
+
+    <div class="materi-box">
+
+      <h2>Pengertian Hashing</h2>
+
+      <p>
+        Hashing digunakan untuk mempercepat pencarian data menggunakan hash function.
+      </p>
+
+      <pre>
+<code>
+int hashFunction(int key){
+    return key % 10;
+}
+</code>
+      </pre>
+
+    </div>
+
+  </section>
+
+  <section id="tree">
+
+    <h1 class="title">Materi Tree</h1>
+
+    <div class="materi-box">
+
+      <h2>Pengertian Tree</h2>
+
+      <p>
+        Tree adalah struktur data berbentuk hierarki seperti pohon.
+      </p>
+
+      <pre>
+<code>
+struct Tree{
+    int data;
+    Tree *left;
+    Tree *right;
+};
+</code>
+      </pre>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      © 2026 - Website Struktur Data | Adhitya Firmanyah - 250411100017
+    </p>
+  </footer>
+
+</div>
+
+<script>
+
+  const cards = document.querySelectorAll('.card');
+
+  cards.forEach(card => {
+
+    card.addEventListener('mouseenter', () => {
+      card.style.transform = 'translateY(-10px)';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0px)';
+    });
+
+  });
+
+</script>
+
+</body>
+</html>
